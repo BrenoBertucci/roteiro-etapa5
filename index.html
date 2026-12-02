@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roteiro da Etapa 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  /* Layout: uma coluna estreita para ler no celular; barra de partes fixa no topo; cada passo é um bloco "na tela" + "fale". */
+  :root {
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --fg: #16202b;
+    --muted: #586473;
+    --line: #dbe1e8;
+    --accent: #a8530a;
+    --code-bg: #edf1f6;
+    --red: #d64541;
+    --amber: #e8a317;
+    --green: #2f9e5b;
+    --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10161d; --surface: #18212b; --fg: #e5eaf0; --muted: #9ba7b4;
+      --line: #2a3540; --accent: #f2a845; --code-bg: #1e2833;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10161d; --surface: #18212b; --fg: #e5eaf0; --muted: #9ba7b4;
+    --line: #2a3540; --accent: #f2a845; --code-bg: #1e2833;
+    color-scheme: dark;
+  }
+
+  :root { color-scheme: light; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 1rem; line-height: 1.6; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+  .wrap { max-width: 42rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+  header .wrap { padding-block: 1.75rem 1.25rem; }
+  .luzes { display: flex; gap: .35rem; margin-bottom: .9rem; }
+  .luzes span { width: .7rem; height: .7rem; border-radius: 50%; display: block; }
+  .luzes span:nth-child(1) { background: var(--red); }
+  .luzes span:nth-child(2) { background: var(--amber); }
+  .luzes span:nth-child(3) { background: var(--green); }
+  h1 { font-family: var(--font-display); font-weight: 600; font-size: 1.75rem; line-height: 1.2; margin: 0 0 .4rem; text-wrap: balance; }
+  .sub { margin: 0 0 .6rem; font-size: 1.05rem; }
+  .meta { margin: 0; color: var(--muted); font-size: .85rem; }
+
+  nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; gap: .4rem; overflow-x: auto; padding-block: .55rem; scrollbar-width: none; }
+  nav a { flex: none; font-size: .85rem; font-weight: 500; color: var(--fg); text-decoration: none; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: .3rem .75rem; }
+  nav a:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  main .wrap { padding-block: .5rem 3rem; }
+  section { padding-top: 1.75rem; scroll-margin-top: 3.5rem; }
+  h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; line-height: 1.25; margin: 0 0 .25rem; text-wrap: balance; }
+  .tempo { display: inline-block; font-size: .78rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: .75rem; }
+  p { margin: 0 0 .8rem; }
+  ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  li { margin-bottom: .45rem; }
+  code { font-family: var(--font-mono); font-size: .86em; background: var(--code-bg); padding: .05rem .3rem; border-radius: 4px; overflow-wrap: anywhere; }
+
+  .pedidos { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1rem; margin: 1rem 0 0; }
+  .pedidos h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 600; margin: 0 0 .6rem; }
+  .pedidos dl { display: grid; grid-template-columns: 1fr auto; gap: .35rem 1rem; margin: 0; font-size: .92rem; }
+  .pedidos dt { min-width: 0; }
+  .pedidos dd { margin: 0; color: var(--accent); font-weight: 500; text-align: right; }
+
+  ol.passos { list-style: none; counter-reset: passo; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  ol.passos > li { counter-increment: passo; margin: 0; display: grid; grid-template-columns: 1.6rem 1fr; gap: 0 .6rem; }
+  ol.passos > li::before { content: counter(passo); font-family: var(--font-display); font-weight: 600; font-size: .9rem; color: var(--muted); padding-top: .1rem; }
+  .passo { min-width: 0; }
+  .rotulo { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: .2rem; }
+  .tela { margin-bottom: .45rem; }
+  .tela pre, pre.saida { font-family: var(--font-mono); font-size: .8rem; line-height: 1.5; background: var(--code-bg); border-radius: 6px; padding: .5rem .65rem; margin: 0; overflow-x: auto; white-space: pre; }
+  .fala { margin: 0; font-style: italic; }
+  pre.saida { margin: .3rem 0 1rem; }
+
+  .tabela { overflow-x: auto; margin: .5rem 0 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+  th, td { text-align: left; vertical-align: top; padding: .5rem .7rem; border-bottom: 1px solid var(--line); }
+  tr:last-child td { border-bottom: 0; }
+  th { font-weight: 600; font-size: .8rem; color: var(--muted); letter-spacing: .03em; }
+
+  .topo { display: inline-block; margin-top: 2rem; font-size: .9rem; color: var(--accent); }
+
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+</head>
+<body>
+<header id="inicio">
+  <div class="wrap">
+    <div class="luzes" aria-hidden="true"><span></span><span></span><span></span></div>
+    <h1>Etapa 5: roteiro do vídeo</h1>
+    <p class="sub">Semáforos em Java: do controle da ponte ao controle de um estacionamento</p>
+    <p class="meta">Breno Bertucci · Professor Fabio · algoritmo da ponte dos slides "Semáforos" (páginas 11 a 14)</p>
+  </div>
+</header>
+
+<nav aria-label="Partes do roteiro">
+  <div class="wrap">
+    <a href="#antes">Antes</a>
+    <a href="#parte-1">1 Abertura</a>
+    <a href="#parte-2">2 Teoria</a>
+    <a href="#parte-3">3 Ponte</a>
+    <a href="#parte-4">4 Relação</a>
+    <a href="#parte-5">5 Mudanças</a>
+    <a href="#parte-6">6 Demonstração</a>
+    <a href="#parte-7">7 Fim</a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+<section id="antes">
+  <h2>Antes de gravar</h2>
+  <ul>
+    <li>Abra o NetBeans 21 e vá em File, Open Project. Escolha a pasta <code>Projeto Semaforo</code>, dentro de <code>D:\Breno\Trabalho Final Maschieto\Etapa 5 - Semaforo</code>. Ela aparece com o ícone de projeto Maven e o nome <code>semaforo</code>.</li>
+    <li>No painel Projects, abra Source Packages. O pacote <code>ponte</code> tem o código original dos slides, sem nenhuma mudança. O pacote <code>estacionamento</code> tem a versão nova.</li>
+    <li>Para rodar pelo NetBeans: botão direito no <code>Main.java</code> do pacote e Run File (Shift+F6). A saída aparece na janela Output, embaixo. Cada Run File leva alguns segundos para começar, porque o NetBeans compila o projeto antes.</li>
+    <li>Para rodar sem o NetBeans: dois cliques em <code>Abrir Semaforo</code>, na pasta da etapa 5. Aparece um menu: 1 e Enter para a ponte, 2 para o estacionamento, 0 para sair. A janela continua aberta depois de cada execução, então dá para rodar a ponte duas vezes seguidas.</li>
+    <li>Aumente a letra: em Tools, Options, a aba Fonts &amp; Colors muda a letra do código, e em Miscellaneous, Output muda a da janela Output.</li>
+    <li>Deixe o <code>Semáforo.pdf</code> aberto numa janela à parte para mostrar os slides na teoria.</li>
+    <li>Grave com o OBS usando captura da tela inteira e o microfone. Faça antes um teste de 10 segundos e confira se a sua voz saiu. O vídeo fica com uns 10 minutos.</li>
+    <li>As falas são um guia. Não precisa ler palavra por palavra.</li>
+  </ul>
+  <div class="pedidos">
+    <h3>O que o professor pede e onde está</h3>
+    <dl>
+      <dt>Explicação teórica dos conceitos</dt><dd>Parte 2</dd>
+      <dt>Explicação do algoritmo original</dt><dd>Parte 3</dd>
+      <dt>Relação entre teoria e implementação</dt><dd>Parte 4</dd>
+      <dt>Explicação das modificações</dt><dd>Parte 5</dd>
+      <dt>Demonstração prática da execução</dt><dd>Partes 3 e 6</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="parte-1">
+  <h2>Parte 1: abertura</h2>
+  <span class="tempo">20 segundos</span>
+  <p class="fala">"Oi, eu sou o Breno. Nesta parte do trabalho eu vou falar de semáforos. Primeiro a teoria, depois o algoritmo da ponte que vimos em aula, e por último a versão que eu fiz a partir dele, que controla um estacionamento. No final eu rodo os dois programas."</p>
+</section>
+
+<section id="parte-2">
+  <h2>Parte 2: teoria</h2>
+  <span class="tempo">2 minutos · slides do Semáforo.pdf</span>
+  <ol class="passos">
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Na tela</span><pre>Slide 2 (balão da exclusão mútua)</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"Quando duas threads mexem no mesmo recurso ao mesmo tempo, o resultado depende de quem chega primeiro. Isso se chama condição de corrida e pode deixar os dados inconsistentes. A exclusão mútua resolve isso: enquanto uma thread usa o recurso, as outras esperam. O trecho de código que usa o recurso é a região crítica."</p>
+    </div></li>
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Na tela</span><pre>Slide 2 (parte de baixo)</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"O semáforo é uma das ferramentas para controlar isso. Quem criou foi o Dijkstra. Ele funciona como um contador de permissões: para usar o recurso, a thread precisa pegar uma permissão."</p>
+    </div></li>
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Na tela</span><pre>Slide 3 (dois tipos)</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"Tem dois tipos. O binário só vale 0 ou 1, ocupado ou livre, e deixa uma thread por vez. O contador começa com o número de unidades do recurso, por exemplo 3, e deixa até 3 threads usarem ao mesmo tempo."</p>
+    </div></li>
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Na tela</span><pre>Slides 7 e 8 (P e V)</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"As operações são duas. A P vem do holandês Proberen, testar: a thread tenta pegar uma permissão e o valor do semáforo diminui. A V vem de Verhogen, incrementar: a thread devolve a permissão e o valor aumenta. Em inglês elas também são chamadas de wait e signal."</p>
+    </div></li>
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Na tela</span><pre>Slide 10 (algoritmo P e V)</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"No algoritmo, se depois do P o valor fica negativo, a thread é bloqueada e vai para o fim da fila do semáforo. No V, se tem alguém na fila, o primeiro é acordado. E as duas operações são atômicas, como diz o slide 9: duas threads nunca mexem no valor ao mesmo tempo."</p>
+    </div></li>
+  </ol>
+</section>
+
+<section id="parte-3">
+  <h2>Parte 3: o algoritmo original, a ponte</h2>
+  <span class="tempo">2 minutos · slide 11 e pacote ponte</span>
+  <ol class="passos">
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Na tela</span><pre>Slide 11</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"O exemplo da aula é uma ponte que aguenta dois carros ao mesmo tempo. A ponte é o recurso compartilhado e cada carro é uma thread."</p>
+    </div></li>
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Na tela</span><pre>Ponte.java
+new Semaphore(2)</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"A classe Ponte tem um Semaphore com duas permissões, uma para cada carro que cabe na ponte. Então é um semáforo contador."</p>
+    </div></li>
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Na tela</span><pre>semaforo.acquire();</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"No método atravessar, o carro avisa que quer entrar e chama o acquire. Esse é o P. Se tiver permissão, ele segue. Se não tiver, a thread fica parada nessa linha até alguém sair."</p>
+    </div></li>
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Na tela</span><pre>Thread.sleep(2000);</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"O sleep de dois segundos faz o papel da travessia. Esse trecho entre o acquire e o release é a região crítica."</p>
+    </div></li>
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Na tela</span><pre>finally {
+    semaforo.release();
+}</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"No finally fica o release, que é o V: o carro devolve a permissão. Como está no finally, ela volta mesmo se der erro no meio."</p>
+    </div></li>
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Na tela</span><pre>Carro.java</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"A classe Carro estende Thread. O run só chama o atravessar da ponte."</p>
+    </div></li>
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Na tela</span><pre>Main.java</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"O main cria uma ponte só, que os carros dividem, e cinco carros. O start põe cada thread para rodar."</p>
+    </div></li>
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Na tela</span><pre>Run File no ponte/Main.java
+(ou opção 1 no menu)</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"Rodando: os cinco pedem para entrar quase juntos, mas só dois aparecem atravessando. O próximo só entra depois que um deles sai."</p>
+    </div></li>
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Na tela</span><pre>Rodar de novo
+(ou opção 1 de novo)</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"Rodando de novo, a ordem muda. Quem escolhe qual thread roda primeiro é o escalonador do sistema, não a ordem do for. Mas nunca passa de dois carros na ponte."</p>
+    </div></li>
+  </ol>
+  <p style="margin-top:1rem">Exemplo de saída da ponte (a ordem muda a cada execução):</p>
+  <pre class="saida">Carro 3 quer entrar na ponte.
+Carro 5 quer entrar na ponte.
+Carro 5 está atravessando a ponte.
+Carro 2 quer entrar na ponte.
+Carro 1 quer entrar na ponte.
+Carro 4 quer entrar na ponte.
+Carro 3 está atravessando a ponte.
+Carro 5 saiu da ponte.
+Carro 3 saiu da ponte.
+Carro 2 está atravessando a ponte.
+Carro 1 está atravessando a ponte.
+...</pre>
+</section>
+
+<section id="parte-4">
+  <h2>Parte 4: relação entre a teoria e o código</h2>
+  <span class="tempo">1 minuto</span>
+  <div class="tabela">
+    <table>
+      <thead><tr><th scope="col">Nos slides</th><th scope="col">No código Java</th></tr></thead>
+      <tbody>
+        <tr><td>Recurso compartilhado</td><td>o objeto <code>ponte</code>, um só para todos os carros</td></tr>
+        <tr><td>Processo ou thread</td><td>cada <code>Carro</code>, que estende <code>Thread</code></td></tr>
+        <tr><td>Valor inicial do semáforo</td><td><code>new Semaphore(2)</code></td></tr>
+        <tr><td>P(S), wait</td><td><code>semaforo.acquire()</code></td></tr>
+        <tr><td>V(S), signal</td><td><code>semaforo.release()</code></td></tr>
+        <tr><td>Fila do semáforo</td><td>fila interna do <code>Semaphore</code>; a thread fica parada dentro do <code>acquire()</code></td></tr>
+        <tr><td>Região crítica</td><td>o trecho entre <code>acquire()</code> e <code>release()</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fala"><span class="rotulo">Fale</span>"Dá para ligar cada item da teoria a uma linha do código. O valor do semáforo é o número de permissões, o P é o acquire, o V é o release e a fila fica escondida dentro da classe Semaphore. Tem só uma diferença do slide: no Java o número de permissões nunca fica negativo. Quem não consegue permissão já vai direto para a fila, e o resultado é o mesmo."</p>
+</section>
+
+<section id="parte-5">
+  <h2>Parte 5: as modificações, o estacionamento</h2>
+  <span class="tempo">2 minutos e meio · pacote estacionamento</span>
+  <ol class="passos">
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Na tela</span><pre>Estacionamento.java (o arquivo todo)</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"Eu troquei a ponte por um estacionamento com três vagas. A lógica principal continua a mesma: o carro pede uma vaga com acquire, fica parado um tempo e devolve a vaga com release. Só que agora o recurso são as vagas, e em vez de atravessar o carro fica estacionado."</p>
+    </div></li>
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Na tela</span><pre>private final Semaphore vagas;
+...
+new Semaphore(totalVagas, true)</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"As vagas são um semáforo contador, com uma permissão para cada vaga. Com três vagas, ele começa em três."</p>
+    </div></li>
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Na tela</span><pre>new Semaphore(1, true)
+passarPelaCancela(...)</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"A primeira mudança é um segundo semáforo, binário, para a cancela. Ela deixa passar um carro de cada vez, tanto na entrada quanto na saída. Assim o programa usa os dois tipos de semáforo do slide 3: o contador para as vagas e o binário para a cancela. A cancela é o caso clássico de exclusão mútua, um por vez."</p>
+    </div></li>
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Na tela</span><pre>o true nos dois Semaphore</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"A segunda é esse true. Ele deixa o semáforo justo: quem chegou primeiro entra primeiro, igual à fila do algoritmo do slide 10. Sem o true, que é como está na ponte, um carro que acabou de chegar pode pegar a permissão na frente de quem já estava esperando."</p>
+    </div></li>
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Na tela</span><pre>vagas.acquire();
+try {
+    ...
+} finally {
+    vagas.release();
+}</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"A terceira é uma correção. Na ponte, o acquire fica dentro do try. Se a thread for interrompida enquanto espera, ela não pegou permissão nenhuma, mas o finally chama o release do mesmo jeito. Aí o semáforo ganha uma permissão a mais e a ponte passa a aceitar três carros. Aqui o acquire fica antes do try, e só devolve a vaga quem pegou uma."</p>
+    </div></li>
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Na tela</span><pre>vagas.acquire() e depois
+cancela.acquire()</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"Também pensei na ordem dos semáforos. O carro primeiro pega a vaga e só depois a cancela, e solta a cancela logo depois de passar. Nenhum carro fica com a cancela presa enquanto espera vaga. Se ficasse, os carros estacionados não conseguiriam sair e o programa travaria todo, que é o deadlock."</p>
+    </div></li>
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Na tela</span><pre>Veiculo.java</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"O Veiculo é o Carro da ponte com um campo a mais: quanto tempo ele fica parado. Cada carro tem um tempo diferente."</p>
+    </div></li>
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Na tela</span><pre>Main.java</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"No main são seis carros para três vagas. Eles chegam com três décimos de segundo de diferença, para dar para acompanhar na tela. No fim, o join espera todos irem embora e o programa mostra quantas vagas ficaram livres. Tem que dar três de três: se der outro número, alguma vaga foi perdida ou devolvida a mais."</p>
+    </div></li>
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Na tela</span><pre>método registrar</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"E cada mensagem sai com o tempo em segundos desde a abertura, para dar para ver quem esperou e por quanto tempo."</p>
+    </div></li>
+  </ol>
+</section>
+
+<section id="parte-6">
+  <h2>Parte 6: demonstração do estacionamento</h2>
+  <span class="tempo">2 minutos · Run File ou opção 2 no menu</span>
+  <p>A saída abaixo é de um teste real. Os décimos podem variar um pouco, mas a ordem de entrada dos carros que esperam é sempre a mesma, por causa da fila justa.</p>
+  <ol class="passos">
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Aparece</span><pre>[ 0,0 s] ABC-1234 chegou. Vagas livres: 3
+[ 0,0 s] ABC-1234 entrou pela cancela.
+[ 0,3 s] DEF-5678 chegou. Vagas livres: 2
+[ 0,6 s] DEF-5678 entrou pela cancela.</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"O primeiro carro chega com três vagas livres e entra. O segundo chega em 0,3 segundo, mas só passa pela cancela em 0,6. Ele já tinha vaga, mas esperou a cancela, que é o semáforo binário, porque o primeiro ainda estava passando."</p>
+    </div></li>
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Aparece</span><pre>[ 0,9 s] JKL-3456 chegou. Vagas livres: 0
+[ 1,2 s] MNO-7890 chegou. Vagas livres: 0
+[ 1,5 s] PQR-1357 chegou. Vagas livres: 0</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"Com três carros dentro, as vagas acabaram. O quarto, o quinto e o sexto chegam com zero vagas e ficam bloqueados no acquire, nessa ordem de chegada. É a fila do semáforo."</p>
+    </div></li>
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Aparece</span><pre>[ 3,1 s] DEF-5678 saiu pela cancela.
+[ 3,6 s] DEF-5678 liberou a vaga.
+[ 3,6 s] JKL-3456 entrou pela cancela.</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"O DEF ficava só dois segundos, então é o primeiro a sair. Quando ele libera a vaga, que é o V, o primeiro da fila entra: o JKL."</p>
+    </div></li>
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Aparece</span><pre>[ 5,1 s] ABC-1234 liberou a vaga.
+[ 5,1 s] MNO-7890 entrou pela cancela.
+...
+[ 7,1 s] GHI-9012 liberou a vaga.
+[ 7,1 s] PQR-1357 entrou pela cancela.</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"Depois o ABC sai e entra o MNO. O GHI sai e entra o PQR. Os três que esperaram entraram na ordem em que chegaram."</p>
+    </div></li>
+    <li><div class="passo">
+      <div class="tela"><span class="rotulo">Aparece</span><pre>Estacionamento fechado. Vagas livres: 3 de 3</pre></div>
+      <p class="fala"><span class="rotulo">Fale</span>"No fim todos os carros foram embora e as três vagas estão livres. Toda vaga que foi pega foi devolvida uma vez só."</p>
+    </div></li>
+  </ol>
+</section>
+
+<section id="parte-7">
+  <h2>Parte 7: encerramento</h2>
+  <span class="tempo">20 segundos</span>
+  <p class="fala">"Então o mesmo acquire e release que controlava a ponte passou a controlar as vagas e a cancela. O que eu mudei foi o cenário, o segundo semáforo, a fila por ordem de chegada e a correção do release. É isso, obrigado."</p>
+  <a class="topo" href="#inicio">Voltar ao início</a>
+</section>
+
+</div>
+</main>
+</body>
+</html>
